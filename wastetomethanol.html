@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field to Fuel — Pakistan's Agricultural Energy Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --ink: #060c14;
+  --ash: #0d1a2a;
+  --clay: #1a2f24;
+  --ember: #e8772a;
+  --gold: #c9973a;
+  --pale-gold: #e8c878;
+  --sage: #7aad8a;
+  --mist: #a8bdb8;
+  --fog: #6b7e7a;
+  --cream: #eee8d8;
+  --white: #f8f4ee;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Syne',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  position:fixed;
+  width:8px;height:8px;
+  background:var(--pale-gold);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode:screen;
+}
+.cursor-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1px solid rgba(232,200,120,0.4);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.12s ease;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor{width:16px;height:16px;background:var(--ember)}
+body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring{width:52px;height:52px;border-color:rgba(232,119,42,0.5)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:1.4rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(to bottom,rgba(6,12,20,0.9),transparent);
+  backdrop-filter:blur(0px);
+  transition:backdrop-filter 0.4s,background 0.4s;
+}
+nav.scrolled{
+  backdrop-filter:blur(16px);
+  background:rgba(6,12,20,0.85);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  letter-spacing:0.08em;
+  color:var(--pale-gold);
+  font-style:italic;
+}
+.nav-links{
+  display:flex;gap:2.5rem;list-style:none;
+}
+.nav-links a{
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--mist);
+  text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--pale-gold)}
+
+/* ── HERO ── */
+#hero{
+  position:relative;
+  height:100vh;
+  min-height:680px;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+#hero-canvas{
+  position:absolute;inset:0;
+  z-index:0;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  width:100%;
+  max-width:1400px;
+  margin:0 auto;
+  padding:6rem 5rem 4rem;
+}
+.hero-left{}
+.hero-tag{
+  font-size:0.68rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:2rem;
+  opacity:0;
+  animation:revealUp 1s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.hero-tag::before{
+  content:'';
+  display:block;
+  width:32px;height:1px;
+  background:var(--sage);
+  flex-shrink:0;
+}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5.5vw,6rem);
+  font-weight:300;
+  line-height:1.06;
+  letter-spacing:-0.02em;
+  margin-bottom:2rem;
+  opacity:0;
+  animation:revealUp 1.2s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+}
+.hero-h1 em{
+  font-style:italic;
+  color:var(--pale-gold);
+}
+.hero-sub{
+  font-size:1rem;
+  line-height:1.75;
+  color:var(--mist);
+  font-weight:400;
+  max-width:480px;
+  margin-bottom:3rem;
+  opacity:0;
+  animation:revealUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+}
+.hero-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:1rem;
+  padding:1rem 2rem;
+  border:1px solid rgba(201,151,58,0.4);
+  border-radius:2px;
+  color:var(--pale-gold);
+  font-size:0.75rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  background:transparent;
+  cursor:pointer;
+  opacity:0;
+  animation:revealUp 1s cubic-bezier(0.16,1,0.3,1) 1.1s forwards;
+}
+.hero-cta:hover{
+  background:rgba(201,151,58,0.1);
+  border-color:var(--pale-gold);
+  gap:1.5rem;
+}
+.hero-right{
+  opacity:0;
+  animation:fadeIn 1.5s ease 1.4s forwards;
+}
+.hero-stats{
+  display:flex;flex-direction:column;gap:0;
+}
+.hstat{
+  padding:2rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:baseline;gap:1.2rem;
+}
+.hstat:last-child{border-bottom:none}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.8rem;
+  font-weight:300;
+  color:var(--pale-gold);
+  line-height:1;
+  min-width:140px;
+}
+.hstat-label{
+  font-size:0.8rem;
+  color:var(--mist);
+  line-height:1.5;
+  letter-spacing:0.02em;
+}
+.scroll-invite{
+  position:absolute;
+  bottom:3rem;left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;flex-direction:column;
+  align-items:center;gap:0.8rem;
+  opacity:0;
+  animation:fadeIn 1s ease 2s forwards;
+}
+.scroll-invite span{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--fog);
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--fog),transparent);
+  animation:scrollPulse 2.5s ease infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:0.3;transform:scaleY(0.8)}
+  50%{opacity:1;transform:scaleY(1)}
+}
+
+/* ── MARQUEE ── */
+.marquee-strip{
+  background:var(--clay);
+  overflow:hidden;
+  padding:1.2rem 0;
+  border-top:1px solid rgba(122,173,138,0.15);
+  border-bottom:1px solid rgba(122,173,138,0.15);
+}
+.marquee-track{
+  display:flex;
+  white-space:nowrap;
+  animation:marquee 30s linear infinite;
+  width:max-content;
+}
+.marquee-track span{
+  font-size:0.68rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--sage);
+  padding:0 4rem;
+}
+.marquee-track .dot{color:var(--gold);opacity:0.5;}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ── PROBLEM SECTION ── */
+#problem{
+  position:relative;
+  padding:10rem 0;
+  overflow:hidden;
+}
+.problem-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 50%, rgba(224,92,26,0.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+.problem-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 5rem;
+}
+.section-label{
+  font-size:0.65rem;
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  color:var(--ember);
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.section-label::before{
+  content:'';
+  display:block;
+  width:24px;height:1px;
+  background:var(--ember);
+  flex-shrink:0;
+}
+.section-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,4.2rem);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  margin-bottom:5rem;
+  max-width:700px;
+}
+.section-h2 em{font-style:italic;color:var(--pale-gold)}
+
+/* ── PROBLEM SPLIT CARDS ── */
+.problem-stack{
+  display:flex;flex-direction:column;gap:0;
+}
+.problem-row{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:0;
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:3.5rem 0;
+  cursor:pointer;
+  transition:all 0.5s cubic-bezier(0.16,1,0.3,1);
+  position:relative;
+  opacity:0;
+  transform:translateY(30px);
+}
+.problem-row::before{
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(255,255,255,0.01);
+  opacity:0;
+  transition:opacity 0.4s;
+  pointer-events:none;
+}
+.problem-row:hover::before{opacity:1}
+.problem-row:hover .pr-num{color:var(--ember)}
+.problem-row:hover .pr-arrow{transform:translateX(6px)}
+.problem-row.visible{opacity:1;transform:translateY(0)}
+.pr-left{
+  padding-right:2rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.pr-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;
+  font-weight:300;
+  color:rgba(201,151,58,0.2);
+  line-height:1;
+  transition:color 0.4s;
+}
+.pr-tag{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--fog);
+}
+.pr-right{
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:1rem;
+}
+.pr-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;
+  font-weight:400;
+  line-height:1.2;
+  max-width:500px;
+}
+.pr-body{
+  font-size:0.9rem;
+  color:var(--mist);
+  line-height:1.75;
+  max-width:520px;
+  font-weight:400;
+}
+.pr-arrow{
+  font-size:0.7rem;
+  color:var(--gold);
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:0.6rem;
+  transition:transform 0.3s;
+  align-self:flex-end;
+}
+.pr-arrow::after{
+  content:'→';
+  font-size:0.9rem;
+}
+
+/* ── PROCESS SECTION ── */
+#process{
+  position:relative;
+  background:var(--ash);
+  overflow:hidden;
+}
+.process-sticky-wrapper{
+  position:relative;
+}
+.process-sticky-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--ash);
+  padding:4rem 5rem 2rem;
+  max-width:1400px;
+  margin:0 auto;
+}
+.process-canvas-wrapper{
+  position:sticky;
+  top:0;
+  height:100vh;
+  z-index:1;
+  pointer-events:none;
+}
+#process-canvas{
+  width:100%;height:100%;
+}
+.process-steps-list{
+  padding:20vh 5rem 20vh;
+  max-width:1400px;
+  margin:0 auto;
+  position:relative;
+  z-index:5;
+}
+.process-step-block{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+  min-height:60vh;
+  padding:6rem 0;
+  border-top:1px solid rgba(255,255,255,0.04);
+  opacity:0.3;
+  transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.process-step-block.active{opacity:1}
+.psb-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:7rem;
+  font-weight:300;
+  color:rgba(201,151,58,0.12);
+  line-height:1;
+  margin-bottom:-1rem;
+}
+.psb-tag{
+  font-size:0.62rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:1rem;
+}
+.psb-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;
+  font-weight:400;
+  line-height:1.15;
+  margin-bottom:1.5rem;
+}
+.psb-desc{
+  font-size:0.92rem;
+  line-height:1.8;
+  color:var(--mist);
+}
+.psb-visual{
+  display:flex;align-items:center;justify-content:center;
+}
+.psb-icon-ring{
+  width:180px;height:180px;
+  border-radius:50%;
+  border:1px solid rgba(201,151,58,0.2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.psb-icon-ring::before{
+  content:'';
+  position:absolute;
+  inset:8px;
+  border-radius:50%;
+  border:1px solid rgba(201,151,58,0.1);
+}
+.psb-icon-ring svg{
+  width:64px;height:64px;
+  opacity:0.7;
+}
+
+/* ── ENVIRONMENT SECTION ── */
+#environment{
+  padding:10rem 0;
+  position:relative;
+  overflow:hidden;
+}
+.env-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%, rgba(45,106,79,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.env-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 5rem;
+}
+#env-canvas{
+  width:100%;
+  height:340px;
+  border-radius:4px;
+  margin-bottom:5rem;
+  display:block;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.env-grid{
+  display:grid;
+  grid-template-columns:3fr 2fr;
+  grid-template-rows:auto auto;
+  gap:2px;
+  background:rgba(255,255,255,0.03);
+}
+.env-cell{
+  background:var(--ink);
+  padding:3rem;
+  cursor:pointer;
+  transition:background 0.4s;
+  opacity:0;
+  transform:translateY(20px);
+}
+.env-cell.visible{opacity:1;transform:translateY(0)}
+.env-cell:hover{background:rgba(122,173,138,0.05)}
+.env-cell.tall{grid-row:span 2}
+.env-cell-tag{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:0.8rem;
+}
+.env-cell-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;
+  font-weight:400;
+  line-height:1.2;
+  margin-bottom:1rem;
+}
+.env-cell.tall .env-cell-title{font-size:2.5rem}
+.env-cell-desc{
+  font-size:0.88rem;
+  color:var(--mist);
+  line-height:1.75;
+}
+.env-cell-stat{
+  margin-top:1.5rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;
+  font-weight:300;
+  color:var(--sage);
+}
+.env-cell-stat span{
+  font-size:0.75rem;
+  font-family:'Syne',sans-serif;
+  color:var(--fog);
+  letter-spacing:0.1em;
+  display:block;
+  margin-top:0.3rem;
+}
+.env-read{
+  margin-top:1.5rem;
+  font-size:0.68rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--sage);
+  display:flex;align-items:center;gap:0.5rem;
+  transition:gap 0.3s;
+}
+.env-cell:hover .env-read{gap:1rem}
+.env-read::after{content:'→'}
+
+/* ── ECONOMICS SECTION ── */
+#economics{
+  background:var(--ash);
+  padding:10rem 0;
+  position:relative;
+}
+.econ-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 5rem;
+}
+.econ-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8rem;
+  align-items:start;
+  margin-bottom:6rem;
+}
+.econ-left{}
+.econ-right{
+  padding-top:4rem;
+  display:flex;flex-direction:column;gap:1.5rem;
+}
+.econ-pill{
+  padding:1.8rem 2rem;
+  border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.02);
+  cursor:pointer;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  opacity:0;
+  transform:translateX(30px);
+}
+.econ-pill.visible{opacity:1;transform:translateX(0)}
+.econ-pill:hover{
+  border-color:rgba(201,151,58,0.3);
+  background:rgba(201,151,58,0.04);
+}
+.econ-pill-tag{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.6rem;
+}
+.econ-pill-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:400;
+  line-height:1.25;
+  margin-bottom:0.5rem;
+}
+.econ-pill-desc{
+  font-size:0.83rem;
+  color:var(--fog);
+  line-height:1.65;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.4s;
+  opacity:0;
+}
+.econ-pill.open .econ-pill-desc{max-height:200px;opacity:1}
+.econ-pill-toggle{
+  margin-top:0.6rem;
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.econ-pill-toggle::after{
+  content:'＋';
+  transition:transform 0.3s;
+}
+.econ-pill.open .econ-pill-toggle::after{
+  transform:rotate(45deg);
+}
+.big-stat{
+  opacity:0;
+  transition:opacity 0.8s,transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  transform:translateY(20px);
+}
+.big-stat.visible{opacity:1;transform:translateY(0)}
+.big-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,9vw,10rem);
+  font-weight:300;
+  color:var(--pale-gold);
+  line-height:0.9;
+  letter-spacing:-0.03em;
+}
+.big-stat-unit{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;
+  color:var(--gold);
+}
+.big-stat-label{
+  font-size:0.85rem;
+  color:var(--mist);
+  margin-top:1rem;
+  line-height:1.6;
+  max-width:340px;
+}
+.big-stat + .big-stat{margin-top:3rem}
+
+/* ── CHALLENGES SECTION ── */
+#challenges{
+  padding:10rem 0;
+  position:relative;
+  overflow:hidden;
+}
+.challenges-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 5rem;
+}
+.challenges-rail{
+  margin-top:5rem;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  background:rgba(224,92,26,0.05);
+  border:1px solid rgba(224,92,26,0.08);
+}
+.ch-block{
+  background:var(--ink);
+  padding:3rem;
+  cursor:pointer;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  opacity:0;
+  transform:translateY(20px);
+  position:relative;
+  overflow:hidden;
+}
+.ch-block.visible{opacity:1;transform:translateY(0)}
+.ch-block::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(to right, var(--ember), transparent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.ch-block:hover::after{transform:scaleX(1)}
+.ch-block:hover{background:rgba(224,92,26,0.04)}
+.ch-index{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  color:rgba(224,92,26,0.4);
+  margin-bottom:1.2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;
+  font-weight:300;
+  line-height:1;
+}
+.ch-tag{
+  font-size:0.62rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--ember);
+  margin-bottom:0.8rem;
+}
+.ch-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.65rem;
+  font-weight:400;
+  line-height:1.2;
+  margin-bottom:1rem;
+}
+.ch-desc{
+  font-size:0.87rem;
+  color:var(--mist);
+  line-height:1.75;
+}
+.ch-cta{
+  margin-top:1.5rem;
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ember);
+  display:flex;align-items:center;gap:0.5rem;
+  transition:gap 0.3s;
+}
+.ch-block:hover .ch-cta{gap:1rem}
+.ch-cta::after{content:'→'}
+
+/* ── CONCLUSION ── */
+#conclusion{
+  background:var(--ash);
+  padding:12rem 0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.concl-inner{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 3rem;
+  position:relative;z-index:2;
+}
+.concl-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-0.02em;
+  margin-bottom:2rem;
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.9s,transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.concl-h2.visible{opacity:1;transform:translateY(0)}
+.concl-h2 em{font-style:italic;color:var(--pale-gold)}
+.concl-body{
+  font-size:1.05rem;
+  color:var(--mist);
+  line-height:1.8;
+  max-width:640px;
+  margin:0 auto 4rem;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.9s 0.2s, transform 0.9s 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.concl-body.visible{opacity:1;transform:translateY(0)}
+.triple-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:rgba(255,255,255,0.04);
+  margin-top:4rem;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.9s 0.4s, transform 0.9s 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.triple-grid.visible{opacity:1;transform:translateY(0)}
+.triple-cell{
+  background:var(--ash);
+  padding:3rem 2rem;
+  position:relative;
+  overflow:hidden;
+}
+.triple-cell::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+}
+.triple-cell:nth-child(1)::before{background:var(--ember)}
+.triple-cell:nth-child(2)::before{background:var(--gold)}
+.triple-cell:nth-child(3)::before{background:var(--sage)}
+.triple-icon{
+  margin-bottom:1.5rem;
+}
+.triple-icon svg{
+  width:40px;height:40px;
+}
+.triple-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  font-weight:400;
+  margin-bottom:0.6rem;
+}
+.triple-desc{
+  font-size:0.83rem;
+  color:var(--fog);
+  line-height:1.65;
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:3rem 5rem;
+  border-top:1px solid rgba(255,255,255,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  color:var(--fog);
+  font-size:0.78rem;
+  letter-spacing:0.04em;
+}
+footer strong{color:var(--pale-gold);font-weight:500;}
+
+/* ── DRAWER PANEL ── */
+.drawer-overlay{
+  position:fixed;inset:0;
+  z-index:500;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.drawer-overlay.open{
+  pointer-events:all;
+  opacity:1;
+}
+.drawer-scrim{
+  position:absolute;inset:0;
+  background:rgba(6,12,20,0.75);
+  backdrop-filter:blur(8px);
+}
+.drawer-panel{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:min(560px,90vw);
+  background:var(--ash);
+  border-left:1px solid rgba(255,255,255,0.06);
+  transform:translateX(100%);
+  transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  overflow-y:auto;
+  padding:4rem 3rem;
+  scrollbar-width:thin;
+  scrollbar-color:var(--clay) transparent;
+}
+.drawer-overlay.open .drawer-panel{transform:translateX(0)}
+.drawer-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.1);
+  background:transparent;
+  color:var(--mist);
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  transition:all 0.3s;
+}
+.drawer-close:hover{border-color:var(--pale-gold);color:var(--pale-gold)}
+.drawer-tag{
+  font-size:0.62rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:0.8rem;
+}
+.drawer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;
+  font-weight:400;
+  line-height:1.2;
+  margin-bottom:2.5rem;
+}
+.drawer-divider{
+  height:1px;
+  background:rgba(255,255,255,0.06);
+  margin:2rem 0;
+}
+.drawer-section-label{
+  font-size:0.6rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.drawer-plain{
+  font-size:0.95rem;
+  line-height:1.85;
+  color:var(--mist);
+}
+.drawer-research{
+  font-size:0.82rem;
+  line-height:1.85;
+  color:rgba(168,189,184,0.65);
+  font-style:italic;
+  border-left:2px solid rgba(201,151,58,0.25);
+  padding-left:1.2rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--clay);border-radius:2px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;padding:5rem 2rem 3rem}
+  .hero-right{display:none}
+  nav{padding:1.2rem 2rem}
+  .nav-links{display:none}
+  .problem-inner,.env-inner,.econ-inner,.challenges-inner,.process-steps-list,.process-sticky-header{padding:0 2rem}
+  #problem,#environment,#economics,#challenges,#conclusion{padding:6rem 0}
+  .section-h2{font-size:2rem}
+  .problem-row{grid-template-columns:1fr}
+  .pr-num{font-size:3rem;display:none}
+  .econ-split{grid-template-columns:1fr;gap:3rem}
+  .env-grid{grid-template-columns:1fr}
+  .env-cell.tall{grid-row:auto}
+  .triple-grid{grid-template-columns:1fr}
+  .challenges-rail{grid-template-columns:1fr}
+  .process-step-block{grid-template-columns:1fr;gap:2rem;min-height:auto}
+  .psb-visual{display:none}
+  footer{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-logo">Crop Residue to Fuel</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#process">The Process</a></li>
+    <li><a href="#environment">Environment</a></li>
+    <li><a href="#economics">Economics</a></li>
+    <li><a href="#challenges">Challenges</a></li>
+  </ul>
+</nav>
+
+<!-- ═════ HERO ═════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-tag">Pakistan · Agriculture · Clean Energy</p>
+      <h1 class="hero-h1">Your Field's Waste<br>Could Power<br><em>Your City</em></h1>
+      <p class="hero-sub">Every year, Pakistani farmers burn over 112 million tonnes of leftover crops — filling our skies with toxic smoke. Scientists have found a way to turn that same waste into clean fuel instead.</p>
+      <a href="#problem" class="hero-cta">Explore the story</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-num">112M</div>
+          <div class="hstat-label">Tonnes of crop waste<br>burned in Pakistan yearly</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">14%</div>
+          <div class="hstat-label">Of Pakistan's energy demand<br>this resource could meet</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">29%</div>
+          <div class="hstat-label">Annual return on investment<br>for waste-to-fuel plants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-invite">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Rice Straw</span><span class="dot">◆</span>
+    <span>Wheat Husks</span><span class="dot">◆</span>
+    <span>Sugarcane Bagasse</span><span class="dot">◆</span>
+    <span>Corn Cobs</span><span class="dot">◆</span>
+    <span>Biomass Gasification</span><span class="dot">◆</span>
+    <span>Green Methanol</span><span class="dot">◆</span>
+    <span>Carbon Neutral</span><span class="dot">◆</span>
+    <span>Clean Fuel</span><span class="dot">◆</span>
+    <span>Rice Straw</span><span class="dot">◆</span>
+    <span>Wheat Husks</span><span class="dot">◆</span>
+    <span>Sugarcane Bagasse</span><span class="dot">◆</span>
+    <span>Corn Cobs</span><span class="dot">◆</span>
+    <span>Biomass Gasification</span><span class="dot">◆</span>
+    <span>Green Methanol</span><span class="dot">◆</span>
+    <span>Carbon Neutral</span><span class="dot">◆</span>
+    <span>Clean Fuel</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ═════ THE PROBLEM ═════ -->
+<section id="problem">
+  <div class="problem-bg"></div>
+  <div class="problem-inner">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-h2">Three crises,<br>one <em>common source</em></h2>
+    <div class="problem-stack">
+
+      <div class="problem-row" data-drawer="smog">
+        <div class="pr-left">
+          <div class="pr-num">01</div>
+          <div class="pr-tag">The Smog Crisis</div>
+        </div>
+        <div class="pr-right">
+          <div class="pr-title">Every winter, our cities disappear into thick, toxic haze</div>
+          <div class="pr-body">When harvest season ends, millions of farmers burn their leftover straw in open fields. The smoke drifts into Lahore, Faisalabad, and beyond — making the air dangerous to breathe for weeks. It's not an inconvenience. It's a public health emergency.</div>
+          <div class="pr-arrow">Read the research</div>
+        </div>
+      </div>
+
+      <div class="problem-row" data-drawer="fuelimport">
+        <div class="pr-left">
+          <div class="pr-num">02</div>
+          <div class="pr-tag">The Fuel Problem</div>
+        </div>
+        <div class="pr-right">
+          <div class="pr-title">Pakistan spends billions importing fuel it could make at home</div>
+          <div class="pr-body">Nearly all of Pakistan's oil and gas comes from abroad. When global prices rise, the country's foreign exchange reserves take the hit — leaving less money for everything else. Only 5.4% of our energy currently comes from renewable sources, despite enormous untapped potential.</div>
+          <div class="pr-arrow">Read the research</div>
+        </div>
+      </div>
+
+      <div class="problem-row" data-drawer="cropwaste">
+        <div class="pr-left">
+          <div class="pr-num">03</div>
+          <div class="pr-tag">The Wasted Resource</div>
+        </div>
+        <div class="pr-right">
+          <div class="pr-title">We're burning something valuable as if it's garbage</div>
+          <div class="pr-body">Rice straw, wheat husks, corn cobs, and sugarcane scraps — all burned. But these exact materials have the physical and chemical properties to be converted into methanol: a clean liquid fuel that can power vehicles, generators, and factories. Countries like China and Brazil are already doing this at scale.</div>
+          <div class="pr-arrow">Read the research</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════ THE PROCESS ═════ -->
+<section id="process">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none;">
+    <canvas id="process-canvas" style="width:100%;height:100%;position:absolute;inset:0;"></canvas>
+  </div>
+  <div style="margin-top:-100vh;position:relative;z-index:5;">
+    <div class="process-sticky-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-h2" style="margin-bottom:0;">Turning <em>straw into fuel,</em><br>step by step</h2>
+    </div>
+    <div class="process-steps-list">
+
+      <div class="process-step-block" data-step="0" data-drawer="step1">
+        <div>
+          <div class="psb-num">01</div>
+          <div class="psb-tag">Collection & Preparation</div>
+          <h3 class="psb-title">Gathering the Leftovers</h3>
+          <p class="psb-desc">After harvest, instead of burning the rice straw or wheat stalks, farmers collect them. The material is dried to around 10–15% moisture and cut to size — this isn't glamorous work, but it's where the whole system begins. The logistics of collection across Punjab and Sindh is the biggest challenge in scaling this up.</p>
+        </div>
+        <div class="psb-visual">
+          <div class="psb-icon-ring">
+            <svg viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="1.5">
+              <path d="M8 48 Q16 20 32 16 Q48 20 56 48"/>
+              <path d="M20 48 Q24 28 32 24 Q40 28 44 48"/>
+              <line x1="32" y1="16" x2="32" y2="8"/>
+              <line x1="22" y1="20" x2="18" y2="14"/>
+              <line x1="42" y1="20" x2="46" y2="14"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step-block" data-step="1" data-drawer="step2">
+        <div>
+          <div class="psb-num">02</div>
+          <div class="psb-tag">Thermochemical Conversion</div>
+          <h3 class="psb-title">Superheating Without Burning</h3>
+          <p class="psb-desc">Inside a sealed steel chamber called a gasifier, crop material is heated to 700–1,000°C — but with controlled, limited oxygen, so it doesn't combust normally. Instead, it breaks down into a combustible gas mixture: mostly hydrogen and carbon monoxide. Think of it as steaming rather than burning. Conversion efficiency runs between 70% and 90%.</p>
+        </div>
+        <div class="psb-visual">
+          <div class="psb-icon-ring">
+            <svg viewBox="0 0 64 64" fill="none" stroke="var(--ember)" stroke-width="1.5">
+              <rect x="20" y="12" width="24" height="36" rx="4"/>
+              <path d="M26 12 L26 8 M38 12 L38 8"/>
+              <path d="M20 28 L12 28 M44 28 L52 28"/>
+              <circle cx="32" cy="28" r="6" stroke="var(--pale-gold)" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step-block" data-step="2" data-drawer="step3">
+        <div>
+          <div class="psb-num">03</div>
+          <div class="psb-tag">Gas Conditioning</div>
+          <h3 class="psb-title">Cleaning the Syngas</h3>
+          <p class="psb-desc">The raw gas from the gasifier — called syngas — contains ash particles, sulfur compounds, and sticky tars that would damage equipment. A series of filters and chemical scrubbers remove these impurities. One clever method uses cold methanol itself as a solvent to absorb the unwanted chemicals. The syngas is then chemically adjusted to achieve the right hydrogen-to-carbon-monoxide ratio for the next step.</p>
+        </div>
+        <div class="psb-visual">
+          <div class="psb-icon-ring">
+            <svg viewBox="0 0 64 64" fill="none" stroke="var(--mist)" stroke-width="1.5">
+              <path d="M16 16 L48 16 L44 48 L20 48 Z"/>
+              <line x1="22" y1="24" x2="42" y2="24"/>
+              <line x1="24" y1="32" x2="40" y2="32"/>
+              <line x1="26" y1="40" x2="38" y2="40"/>
+              <path d="M32 8 L32 16" stroke="var(--fog)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step-block" data-step="3" data-drawer="step4">
+        <div>
+          <div class="psb-num">04</div>
+          <div class="psb-tag">Methanol Synthesis</div>
+          <h3 class="psb-title">Gas Becomes Liquid Fuel</h3>
+          <p class="psb-desc">The clean syngas is pumped into a pressurised reactor — at 50–100 times normal air pressure — and passed over a copper-zinc-aluminium catalyst at 220–280°C. The hydrogen and carbon monoxide react and combine into methanol: a clear, colourless liquid fuel. The yield is roughly 2.3 tonnes of methanol per tonne of syngas. This chemistry has been understood since the 1920s.</p>
+        </div>
+        <div class="psb-visual">
+          <div class="psb-icon-ring">
+            <svg viewBox="0 0 64 64" fill="none" stroke="var(--gold)" stroke-width="1.5">
+              <circle cx="32" cy="32" r="16"/>
+              <circle cx="32" cy="32" r="8" stroke="var(--pale-gold)" stroke-dasharray="4 2"/>
+              <line x1="8" y1="32" x2="16" y2="32"/>
+              <line x1="48" y1="32" x2="56" y2="32"/>
+              <path d="M32 8 L32 16 M32 48 L32 56"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-step-block" data-step="4" data-drawer="step5">
+        <div>
+          <div class="psb-num">05</div>
+          <div class="psb-tag">End Product</div>
+          <h3 class="psb-title">Ready to Power Everything</h3>
+          <p class="psb-desc">The finished methanol is a clean liquid fuel that can be stored and transported using existing infrastructure. It blends directly into petrol, powers generators, fuels industrial boilers, or feeds advanced fuel cells. One tonne of agricultural biomass yields hundreds of kilograms of this fuel. What was smoke and ash is now energy that stays in Pakistan.</p>
+        </div>
+        <div class="psb-visual">
+          <div class="psb-icon-ring">
+            <svg viewBox="0 0 64 64" fill="none" stroke="var(--sage)" stroke-width="1.5">
+              <path d="M12 44 Q20 20 32 16 Q44 20 52 44"/>
+              <path d="M24 44 Q28 32 32 28 Q36 32 40 44"/>
+              <line x1="32" y1="44" x2="32" y2="56"/>
+              <line x1="24" y1="52" x2="40" y2="52"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════ ENVIRONMENT ═════ -->
+<section id="environment">
+  <div class="env-bg"></div>
+  <div class="env-inner">
+    <div class="section-label">Environmental Impact</div>
+    <h2 class="section-h2" style="margin-bottom:3rem;">What this does<br>for our <em>air & climate</em></h2>
+    <canvas id="env-canvas"></canvas>
+    <div class="env-grid">
+      <div class="env-cell tall" data-drawer="env1">
+        <div class="env-cell-tag">Climate Impact</div>
+        <h3 class="env-cell-title">Far less carbon released — actually net negative</h3>
+        <div class="env-cell-stat">−274k<span>kg CO₂ advantage over coal-based production</span></div>
+        <p class="env-cell-desc">When scientists measure the full carbon footprint of making methanol from crop waste — growing, collecting, processing, burning — the result is actually negative. The crops absorbed CO₂ while growing; that carbon gets locked into fuel instead of smoke. The coal-based alternative emits 274,428 kg CO₂ equivalent per production cycle. Biomass? Net below zero.</p>
+        <div class="env-read">Read the research</div>
+      </div>
+      <div class="env-cell" data-drawer="env2">
+        <div class="env-cell-tag">Air Quality</div>
+        <h3 class="env-cell-title">Dramatically cleaner city air</h3>
+        <div class="env-cell-stat" style="color:var(--sage);font-size:2.2rem;">50–67%<span>reduction in key pollutants vs coal</span></div>
+        <div class="env-read">Read the research</div>
+      </div>
+      <div class="env-cell" data-drawer="env3">
+        <div class="env-cell-tag">Soil Health</div>
+        <h3 class="env-cell-title">A by-product that improves farmland</h3>
+        <p class="env-cell-desc" style="font-size:0.82rem;">The carbon-rich biochar residue from gasification, returned to fields, stores carbon in soil permanently — and reduces fertilizer needs.</p>
+        <div class="env-read">Read the research</div>
+      </div>
+      <div class="env-cell" data-drawer="env4">
+        <div class="env-cell-tag">Vs Fossil Fuels</div>
+        <h3 class="env-cell-title">Much better than coal or gas</h3>
+        <p class="env-cell-desc" style="font-size:0.82rem;">Compared to coal: 20% less global warming impact per kWh, 34% less acidification, 280% less eutrophication. On per-kWh basis, improvements are even more dramatic.</p>
+        <div class="env-read">Read the research</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ ECONOMICS ═════ -->
+<section id="economics">
+  <div class="econ-inner">
+    <div class="section-label">The Economic Case</div>
+    <div class="econ-split">
+      <div class="econ-left">
+        <h2 class="section-h2">Does it actually<br>make <em>financial sense?</em></h2>
+        <p style="font-size:0.9rem;color:var(--mist);line-height:1.8;max-width:420px;margin-top:-1rem;">Short answer: yes — unusually so. The raw material is essentially free, the returns are strong, and a single plant can earn revenue in multiple ways simultaneously.</p>
+        <div class="big-stat" style="margin-top:4rem;">
+          <div class="big-stat-num">29<span class="big-stat-unit">%</span></div>
+          <div class="big-stat-label">Return on investment for waste-to-methanol plants — comparable to strong commercial real estate</div>
+        </div>
+        <div class="big-stat" style="margin-top:3rem;">
+          <div class="big-stat-num">4<span class="big-stat-unit">yrs</span></div>
+          <div class="big-stat-label">Payback period for plant construction — excellent for energy infrastructure of any kind</div>
+        </div>
+      </div>
+      <div class="econ-right">
+        <div class="econ-pill" data-drawer="econ1">
+          <div class="econ-pill-tag">Raw Material</div>
+          <div class="econ-pill-title">The feedstock costs almost nothing</div>
+          <div class="econ-pill-desc">Rice straw, wheat husks, and sugarcane scraps are waste products farmers currently burn at their own cost. For a fuel plant, near-zero input costs are an enormous advantage over fossil-fuel competitors, who must purchase their feedstock at global commodity prices.</div>
+          <div class="econ-pill-toggle">Expand</div>
+        </div>
+        <div class="econ-pill" data-drawer="econ2">
+          <div class="econ-pill-tag">Strong Returns</div>
+          <div class="econ-pill-title">Investors get their money back in about 4 years</div>
+          <div class="econ-pill-desc">Economic analyses show 29% ROI and 4-year payback. For smaller 25–500 kW plants — district or tehsil scale — breakeven electricity cost is US $0.07–0.12 per kWh, competitive with current Pakistani electricity prices. Plants don't need to be massive to be viable.</div>
+          <div class="econ-pill-toggle">Expand</div>
+        </div>
+        <div class="econ-pill" data-drawer="econ3">
+          <div class="econ-pill-tag">Diversified Revenue</div>
+          <div class="econ-pill-title">Multiple ways to earn from one plant</div>
+          <div class="econ-pill-desc">A gasification plant isn't just a methanol factory. It simultaneously generates surplus electricity for the grid, produces biochar for farmers, and earns carbon credits for emission reductions. This diversified model makes plants financially resilient — if methanol prices fall, other streams compensate.</div>
+          <div class="econ-pill-toggle">Expand</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ CHALLENGES ═════ -->
+<section id="challenges">
+  <div class="challenges-inner">
+    <div class="section-label">What Still Needs to Happen</div>
+    <h2 class="section-h2">Proven science.<br><em>Unbuilt</em> in Pakistan.</h2>
+    <p style="font-size:0.9rem;color:var(--mist);line-height:1.8;max-width:540px;margin-top:-2rem;margin-bottom:0;">The technology works — demonstrated in China, Brazil, Denmark, and elsewhere. But Pakistan has never built even a small demonstration plant. Here's what researchers say must happen next.</p>
+    <div class="challenges-rail">
+
+      <div class="ch-block" data-drawer="ch1">
+        <div class="ch-index">01</div>
+        <div class="ch-tag">Infrastructure</div>
+        <div class="ch-title">Pakistan needs a real pilot plant — none exists yet</div>
+        <div class="ch-desc">Everything in this research has been proven elsewhere, but Pakistan has no Pakistan-specific data. A small demonstration plant — 25 to 100 kW scale, using local wheat or rice straw — would prove the technology in our conditions, train local engineers, and generate the data needed to attract larger investment.</div>
+        <div class="ch-cta">Read the research</div>
+      </div>
+
+      <div class="ch-block" data-drawer="ch2">
+        <div class="ch-index">02</div>
+        <div class="ch-tag">Policy</div>
+        <div class="ch-title">The government must create clear rules and incentives</div>
+        <div class="ch-desc">There are currently no laws, tax breaks, feed-in tariffs, or blending mandates for bio-methanol in Pakistan. Without a policy framework, private investors face too much uncertainty. Even a modest, clear policy would unlock billions in capital that's currently sitting on the sidelines.</div>
+        <div class="ch-cta">Read the research</div>
+      </div>
+
+      <div class="ch-block" data-drawer="ch3">
+        <div class="ch-index">03</div>
+        <div class="ch-tag">Research</div>
+        <div class="ch-title">Our specific crops need to be tested scientifically</div>
+        <div class="ch-desc">Pakistan's rice husk has unusually high silicon and ash content — different from European wheat straw or Brazilian bagasse in ways that matter to engineers. No comparative study has been done on Pakistan's major residues under standardised conditions. We're building on borrowed data from other climates.</div>
+        <div class="ch-cta">Read the research</div>
+      </div>
+
+      <div class="ch-block" data-drawer="ch4">
+        <div class="ch-index">04</div>
+        <div class="ch-tag">Logistics</div>
+        <div class="ch-title">Getting straw to the factory is a large-scale operation</div>
+        <div class="ch-desc">Pakistan's crops are spread across vast areas of Punjab and Sindh. Moving hundreds of thousands of tonnes of biomass from scattered farms to centralised plants requires trucks, storage sheds, collection contracts, and careful seasonal planning. Collection costs can determine whether a plant is profitable or not.</div>
+        <div class="ch-cta">Read the research</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════ CONCLUSION ═════ -->
+<section id="conclusion">
+  <div class="concl-inner">
+    <div class="section-label" style="justify-content:center;">The Bigger Picture</div>
+    <h2 class="concl-h2">One problem.<br><em>Three solutions.</em></h2>
+    <p class="concl-body">Converting crop waste to methanol doesn't solve one crisis — it solves Pakistan's three most pressing energy challenges simultaneously. The same field that's causing the smog becomes the source of the solution.</p>
+    <div class="triple-grid">
+      <div class="triple-cell">
+        <div class="triple-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--ember)" stroke-width="1.5">
+            <path d="M6 30 Q12 12 20 8 Q28 12 34 30"/>
+            <path d="M14 30 Q17 18 20 14 Q23 18 26 30"/>
+          </svg>
+        </div>
+        <div class="triple-title">End the Smog</div>
+        <div class="triple-desc">Stop open burning. Clear Pakistan's winter skies and dramatically reduce the PM2.5 pollution that sends thousands to hospital each year.</div>
+      </div>
+      <div class="triple-cell">
+        <div class="triple-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--gold)" stroke-width="1.5">
+            <circle cx="20" cy="20" r="10"/>
+            <path d="M20 6 L20 10 M20 30 L20 34 M6 20 L10 20 M30 20 L34 20"/>
+            <circle cx="20" cy="20" r="4" fill="var(--gold)" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="triple-title">Cut Fuel Imports</div>
+        <div class="triple-desc">Produce clean fuel from domestic farm waste. Keep foreign exchange reserves intact. Build energy security from the ground up — literally.</div>
+      </div>
+      <div class="triple-cell">
+        <div class="triple-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--sage)" stroke-width="1.5">
+            <path d="M8 32 Q16 8 20 6 Q24 8 32 32"/>
+            <path d="M20 6 L20 34"/>
+            <path d="M14 18 Q20 14 26 18"/>
+          </svg>
+        </div>
+        <div class="triple-title">Earn Farmer Income</div>
+        <div class="triple-desc">Turn waste into a commodity. Farmers supply feedstock. Plants buy it. Biochar goes back to the fields. The agricultural sector gains a new income stream.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <strong>Crop Residue to Fuel</strong> — Pakistan's Biomass-to-Methanol Research Summary
+  </div>
+  <div style="color:rgba(107,126,122,0.6);">
+    Based on peer-reviewed research · Ali et al. (2023) · Liu et al. (2020) · Timsina et al. (2022) · Nguyen et al. (2013)
+  </div>
+  <div style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,0.07);color:var(--mist);">
+    <strong style="color:var(--pale-gold);font-weight:500;">Muhammad Aisam Hussain</strong>
+    <span style="color:rgba(107,126,122,0.7);margin:0 0.6rem;">·</span>
+    <a href="mailto:mhussa74@depaul.edu" style="color:var(--sage);text-decoration:none;letter-spacing:0.04em;">mhussa74@depaul.edu</a>
+  </div>
+</footer>
+
+<!-- ═════ DRAWER ═════ -->
+<div class="drawer-overlay" id="drawer">
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <div class="drawer-panel" id="drawerPanel">
+    <button class="drawer-close" id="drawerClose">✕</button>
+    <div id="drawerContent"></div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────
+   CURSOR
+───────────────────────────────────── */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx=window.innerWidth/2, my=window.innerHeight/2;
+let rx=mx, ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animCursor(){
+  cursor.style.left = mx+'px';
+  cursor.style.top = my+'px';
+  rx += (mx-rx)*0.12;
+  ry += (my-ry)*0.12;
+  cursorRing.style.left = rx+'px';
+  cursorRing.style.top = ry+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* ─────────────────────────────────────
+   NAV SCROLL
+───────────────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ─────────────────────────────────────
+   HERO CANVAS — Biomass particle field
+───────────────────────────────────── */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const pCount = 900;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(pCount*3);
+  const col = new Float32Array(pCount*3);
+  const vel = new Float32Array(pCount*3);
+  const sizes = new Float32Array(pCount);
+
+  const c1 = new THREE.Color(0xc9973a);
+  const c2 = new THREE.Color(0x7aad8a);
+  const c3 = new THREE.Color(0xe8772a);
+
+  for(let i=0;i<pCount;i++){
+    pos[i*3]=(Math.random()-0.5)*16;
+    pos[i*3+1]=(Math.random()-0.5)*10;
+    pos[i*3+2]=(Math.random()-0.5)*8;
+    vel[i*3]=(Math.random()-0.5)*0.004;
+    vel[i*3+1]=(Math.random()-0.5)*0.004;
+    vel[i*3+2]=(Math.random()-0.5)*0.002;
+    const t = Math.random();
+    const c = t<0.5 ? c1.clone().lerp(c2,t*2) : c2.clone().lerp(c3,(t-0.5)*2);
+    col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+    sizes[i]=Math.random()*2+0.5;
+  }
+
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  geo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
+
+  const mat = new THREE.ShaderMaterial({
+    vertexColors:true,
+    transparent:true,
+    depthWrite:false,
+    uniforms:{ time:{value:0}, mouse:{value:new THREE.Vector2(0,0)} },
+    vertexShader:`
+      attribute float size;
+      varying vec3 vColor;
+      uniform float time;
+      uniform vec2 mouse;
+      void main(){
+        vColor = color;
+        vec3 p = position;
+        float d = length(p.xy - mouse * vec2(8.0, 5.0));
+        float push = smoothstep(1.5, 0.0, d) * 0.3;
+        p.x += sin(time*0.7 + position.z*1.3) * 0.06 + normalize(p.xy).x * push;
+        p.y += cos(time*0.5 + position.x*1.1) * 0.04 + normalize(p.xy).y * push;
+        vec4 mv = modelViewMatrix * vec4(p,1.0);
+        gl_PointSize = size * (280.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader:`
+      varying vec3 vColor;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        if(d > 0.5) discard;
+        float a = 1.0 - smoothstep(0.3, 0.5, d);
+        gl_FragColor = vec4(vColor, a * 0.65);
+      }
+    `
+  });
+
+  const pts = new THREE.Points(geo,mat);
+  scene.add(pts);
+
+  // Subtle geometric lines in background
+  const lineMat = new THREE.LineBasicMaterial({color:0x1a2f24,transparent:true,opacity:0.3});
+  for(let i=0;i<8;i++){
+    const lg = new THREE.BufferGeometry();
+    const lv = [];
+    const y = (i-4)*1.4;
+    for(let j=0;j<=60;j++){
+      const x = (j/60-0.5)*20;
+      lv.push(x, y + Math.sin(j*0.2)*0.3, -3);
+    }
+    lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(lv),3));
+    scene.add(new THREE.Line(lg,lineMat));
+  }
+
+  let mouseX=0,mouseY=0;
+  document.addEventListener('mousemove',e=>{
+    mouseX=(e.clientX/window.innerWidth-0.5)*2;
+    mouseY=-(e.clientY/window.innerHeight-0.5)*2;
+  });
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+
+  let t=0;
+  function loop(){
+    t+=0.008;
+    mat.uniforms.time.value=t;
+    mat.uniforms.mouse.value.set(mouseX,mouseY);
+    camera.position.x += (mouseX*0.3 - camera.position.x)*0.03;
+    camera.position.y += (mouseY*0.2 - camera.position.y)*0.03;
+    camera.lookAt(0,0,0);
+
+    const p = geo.attributes.position;
+    for(let i=0;i<pCount;i++){
+      p.array[i*3]+=vel[i*3];
+      p.array[i*3+1]+=vel[i*3+1];
+      p.array[i*3+2]+=vel[i*3+2];
+      if(Math.abs(p.array[i*3])>8) vel[i*3]*=-1;
+      if(Math.abs(p.array[i*3+1])>5) vel[i*3+1]*=-1;
+      if(Math.abs(p.array[i*3+2])>4) vel[i*3+2]*=-1;
+    }
+    p.needsUpdate=true;
+    renderer.render(scene,camera);
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ─────────────────────────────────────
+   PROCESS CANVAS — step visualiser
+───────────────────────────────────── */
+(function(){
+  const canvas = document.getElementById('process-canvas');
+  if(!canvas) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.set(0,0,6);
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000,0);
+
+  // Central orb that transforms
+  const orbGeo = new THREE.IcosahedronGeometry(1,4);
+  const orbMat = new THREE.MeshStandardMaterial({
+    color:0x7aad8a,
+    emissive:0x1a3d28,
+    metalness:0.3,
+    roughness:0.5,
+    wireframe:false,
+  });
+  const orb = new THREE.Mesh(orbGeo,orbMat);
+  scene.add(orb);
+
+  // Wireframe overlay
+  const wireMat = new THREE.MeshBasicMaterial({color:0x2d6a4f,wireframe:true,transparent:true,opacity:0.15});
+  const wire = new THREE.Mesh(orbGeo, wireMat);
+  scene.add(wire);
+
+  // Ring
+  const ringGeo = new THREE.TorusGeometry(1.8,0.006,4,60);
+  const ringMat = new THREE.MeshBasicMaterial({color:0xc9973a,transparent:true,opacity:0.3});
+  const ring = new THREE.Mesh(ringGeo,ringMat);
+  ring.rotation.x = Math.PI/3;
+  scene.add(ring);
+
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.4,0.004,4,60),
+    new THREE.MeshBasicMaterial({color:0xe8c878,transparent:true,opacity:0.15}));
+  ring2.rotation.x = -Math.PI/4;
+  ring2.rotation.z = Math.PI/6;
+  scene.add(ring2);
+
+  // Particles around orb
+  const spGeo = new THREE.BufferGeometry();
+  const spPos = new Float32Array(300*3);
+  for(let i=0;i<300;i++){
+    const theta=Math.random()*Math.PI*2;
+    const phi=Math.acos(2*Math.random()-1);
+    const r=2.2+Math.random()*1.5;
+    spPos[i*3]=r*Math.sin(phi)*Math.cos(theta);
+    spPos[i*3+1]=r*Math.sin(phi)*Math.sin(theta);
+    spPos[i*3+2]=r*Math.cos(phi);
+  }
+  spGeo.setAttribute('position',new THREE.BufferAttribute(spPos,3));
+  const spMat = new THREE.PointsMaterial({color:0xc9973a,size:0.025,transparent:true,opacity:0.5});
+  scene.add(new THREE.Points(spGeo,spMat));
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff,0.4));
+  const dLight = new THREE.DirectionalLight(0xe8c878,1.2);
+  dLight.position.set(3,3,5);
+  scene.add(dLight);
+  const pLight = new THREE.PointLight(0x7aad8a,0.8,10);
+  pLight.position.set(-3,0,2);
+  scene.add(pLight);
+
+  // Step color targets
+  const stepColors = [
+    {orb:0x7aad8a,emissive:0x1a3d28},
+    {orb:0xe8772a,emissive:0x3d1a08},
+    {orb:0xa8bdb8,emissive:0x1a2828},
+    {orb:0xc9973a,emissive:0x3d2a08},
+    {orb:0x7aad8a,emissive:0x1a3d28},
+  ];
+  let currentStep = 0;
+  let targetStep = 0;
+  let stepT = 1;
+
+  const stepBlocks = document.querySelectorAll('.process-step-block');
+
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const s = parseInt(e.target.dataset.step);
+        if(!isNaN(s) && s !== targetStep){
+          targetStep = s;
+          stepT = 0;
+        }
+        stepBlocks.forEach(b=>b.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  },{threshold:0.5});
+  stepBlocks.forEach(b=>io.observe(b));
+
+  window.addEventListener('resize',()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+
+  let t=0;
+  function loop(){
+    t+=0.012;
+    orb.rotation.x=t*0.15;
+    orb.rotation.y=t*0.2;
+    wire.rotation.x=t*0.15;
+    wire.rotation.y=t*0.2;
+    ring.rotation.z=t*0.08;
+    ring2.rotation.y=t*0.05;
+    spGeo.attributes.position.needsUpdate=true;
+    const sp=spGeo.attributes.position;
+    for(let i=0;i<300;i++){
+      const ang=t*0.05+(i*0.3);
+      const rad=Math.sqrt(sp.array[i*3]**2+sp.array[i*3+1]**2+sp.array[i*3+2]**2);
+      sp.array[i*3]+=Math.sin(ang)*0.002;
+      sp.array[i*3+1]+=Math.cos(ang*1.3)*0.002;
+    }
+
+    if(stepT < 1){
+      stepT = Math.min(1, stepT+0.025);
+      const ease = 1-Math.pow(1-stepT,3);
+      const sc = stepColors[currentStep];
+      const tc = stepColors[targetStep];
+      const co = new THREE.Color(sc.orb).lerp(new THREE.Color(tc.orb), ease);
+      const ce = new THREE.Color(sc.emissive).lerp(new THREE.Color(tc.emissive), ease);
+      orbMat.color.set(co);
+      orbMat.emissive.set(ce);
+      if(stepT>=1) currentStep=targetStep;
+    }
+
+    const pulse=1+Math.sin(t*1.4)*0.04;
+    orb.scale.set(pulse,pulse,pulse);
+    wire.scale.set(pulse*1.01,pulse*1.01,pulse*1.01);
+
+    renderer.render(scene,camera);
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ─────────────────────────────────────
+   ENVIRONMENT CANVAS — pollution comparison
+───────────────────────────────────── */
+(function(){
+  const canvas = document.getElementById('env-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, t=0;
+
+  function resize(){
+    W=canvas.width=canvas.offsetWidth;
+    H=canvas.height=canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  // Particle system for pollution vs clean
+  const particles = [];
+  for(let i=0;i<200;i++){
+    particles.push({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.6,
+      vy: (Math.random()-0.5)*0.4 - 0.3,
+      r: Math.random()*3+1,
+      life: Math.random()*100,
+      maxLife: 80+Math.random()*80,
+      side: i<100?'left':'right'
+    });
+  }
+
+  function respawn(p){
+    if(p.side==='left'){
+      p.x=Math.random()*(W*0.45);
+    } else {
+      p.x=W*0.55+Math.random()*(W*0.45);
+    }
+    p.y=H+10;
+    p.life=0;
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+
+    // Labels
+    ctx.font = '10px Syne, sans-serif';
+    ctx.letterSpacing = '0.3em';
+
+    // Divider
+    ctx.beginPath();
+    ctx.moveTo(W/2,0);
+    ctx.lineTo(W/2,H);
+    ctx.strokeStyle='rgba(255,255,255,0.05)';
+    ctx.lineWidth=1;
+    ctx.stroke();
+
+    // Background areas
+    const lgL = ctx.createLinearGradient(0,0,0,H);
+    lgL.addColorStop(0,'rgba(224,92,26,0.03)');
+    lgL.addColorStop(1,'rgba(224,92,26,0.06)');
+    ctx.fillStyle=lgL;
+    ctx.fillRect(0,0,W/2,H);
+
+    const lgR = ctx.createLinearGradient(0,0,0,H);
+    lgR.addColorStop(0,'rgba(122,173,138,0.02)');
+    lgR.addColorStop(1,'rgba(122,173,138,0.05)');
+    ctx.fillStyle=lgR;
+    ctx.fillRect(W/2,0,W/2,H);
+
+    // Labels
+    ctx.save();
+    ctx.fillStyle='rgba(224,92,26,0.5)';
+    ctx.font='10px Syne';
+    ctx.fillText('OPEN BURNING', 20, H-20);
+    ctx.fillStyle='rgba(122,173,138,0.5)';
+    ctx.fillText('BIOMASS GASIFICATION', W/2+20, H-20);
+    ctx.restore();
+
+    // Draw horizon lines
+    const hY=H*0.7;
+    for(let x=0;x<W;x+=4){
+      const side = x<W/2?'left':'right';
+      const base = side==='left'?
+        Math.sin(x*0.02+t*0.4)*8+Math.cos(x*0.04+t*0.2)*4:
+        Math.sin(x*0.02+t*0.3)*3+Math.cos(x*0.05+t*0.15)*2;
+      ctx.beginPath();
+      ctx.arc(x,hY+base,1,0,Math.PI*2);
+      ctx.fillStyle=side==='left'?
+        'rgba(224,92,26,0.3)':'rgba(122,173,138,0.25)';
+      ctx.fill();
+    }
+
+    particles.forEach(p=>{
+      p.life++;
+      p.x+=p.vx+Math.sin(t*0.5+p.y*0.01)*0.3;
+      p.y+=p.vy;
+      if(p.y<-10||p.life>p.maxLife) respawn(p);
+      const prog=p.life/p.maxLife;
+      const alpha=Math.sin(prog*Math.PI)*0.5;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*(1+prog*0.5),0,Math.PI*2);
+      ctx.fillStyle=p.side==='left'?
+        `rgba(180,100,40,${alpha*0.8})`:`rgba(122,173,138,${alpha*0.5})`;
+      ctx.fill();
+    });
+
+    // Stats overlaid
+    ctx.save();
+    ctx.fillStyle='rgba(224,92,26,0.8)';
+    ctx.font='bold 28px Syne';
+    ctx.fillText('Toxic', W*0.02, 50);
+    ctx.font='11px Syne';
+    ctx.fillStyle='rgba(224,92,26,0.5)';
+    ctx.fillText('PM2.5 · SO₂ · NOx · CO₂', W*0.02, 72);
+
+    ctx.fillStyle='rgba(122,173,138,0.8)';
+    ctx.font='bold 28px Syne';
+    ctx.fillText('Clean', W*0.52, 50);
+    ctx.font='11px Syne';
+    ctx.fillStyle='rgba(122,173,138,0.5)';
+    ctx.fillText('−67% CO   −60% SO₂   −50% PM   −40% NOx', W*0.52, 72);
+    ctx.restore();
+
+    t+=0.015;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ─────────────────────────────────────
+   INTERSECTION OBSERVER — reveal
+───────────────────────────────────── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(
+  '.problem-row,.env-cell,.econ-pill,.ch-block,.big-stat,.concl-h2,.concl-body,.triple-grid'
+).forEach(el=>io.observe(el));
+
+// Stagger delays
+document.querySelectorAll('.problem-row').forEach((el,i)=>el.style.transitionDelay=`${i*0.1}s`);
+document.querySelectorAll('.env-cell').forEach((el,i)=>el.style.transitionDelay=`${i*0.08}s`);
+document.querySelectorAll('.econ-pill').forEach((el,i)=>el.style.transitionDelay=`${i*0.12}s`);
+document.querySelectorAll('.ch-block').forEach((el,i)=>el.style.transitionDelay=`${i*0.1}s`);
+document.querySelectorAll('.big-stat').forEach((el,i)=>el.style.transitionDelay=`${i*0.15+0.2}s`);
+
+/* ─────────────────────────────────────
+   ECON PILLS TOGGLE
+───────────────────────────────────── */
+document.querySelectorAll('.econ-pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    const isOpen=p.classList.contains('open');
+    document.querySelectorAll('.econ-pill').forEach(q=>q.classList.remove('open'));
+    if(!isOpen) p.classList.add('open');
+    const key=p.dataset.drawer;
+    if(key) openDrawer(key);
+  });
+});
+
+/* ─────────────────────────────────────
+   DRAWER
+───────────────────────────────────── */
+const drawerOverlay=document.getElementById('drawer');
+const drawerContent=document.getElementById('drawerContent');
+const drawerClose=document.getElementById('drawerClose');
+const drawerScrim=document.getElementById('drawerScrim');
+
+const data={
+  smog:{
+    tag:'The Smog Crisis',
+    title:'Every winter, our cities disappear into thick, toxic haze',
+    plain:`Pakistan's winter smog is one of the worst in the world. When harvest ends in October and November, millions of farmers across Punjab burn their leftover rice and wheat straw to clear their fields quickly. The result is a massive smoke blanket that covers Lahore and Faisalabad for weeks.\n\nThis isn't just unpleasant — it is dangerous. The smoke contains PM2.5 particles that penetrate deep into lungs. People with asthma, heart conditions, and children face the greatest risk. Pakistan's cities rank among the world's most polluted during this season every single year.`,
+    research:`According to the Agriculture Department Government of the Punjab, the agriculture sector is the third largest contributor to smog in Punjab after transport and industry, contributing between 11% and 13.6% of total air pollution emissions. Burning crop residue releases pollutants such as CO₂, CO, unburnt carbon, NOx, trace amounts of SO₂, and particulate matter including polycyclic aromatic hydrocarbons and dioxins. Research in Japan and the United States has directly associated the burning of rice straw with asthma attacks in specific regions (Lim et al., 2012).`
+  },
+  fuelimport:{
+    tag:'The Fuel Problem',
+    title:'Pakistan spends billions importing fuel it could make at home',
+    plain:`Pakistan imports the vast majority of its oil and gas. This is expensive even in normal times — and when global prices spike, it depletes foreign exchange reserves, triggering economic crises and leaving less money for everything else.\n\nCurrently only 5.4% of Pakistan's energy comes from renewable sources. Meanwhile, the country has enormous untapped potential in solar, wind, hydropower, and biomass. Making fuel from local farm waste would reduce this dependency and keep more money inside the country.`,
+    research:`Pakistan fulfills only 5.4% of its energy demand from renewable energy sources including biomass, wind, and solar, and 25% from hydropower. By 2030, Pakistan plans to fulfill 30% of its energy demand from renewable sources, while the untapped potential from renewables is estimated at nearly 60,000 MW from hydropower, 40,000 MW from solar, and 346,000 MW from wind (Abbas and Aslam, 2023). Biomass-to-methanol represents one of the most practical and immediately scalable pathways for Pakistan to expand its renewable portfolio while simultaneously solving the crop burning problem.`
+  },
+  cropwaste:{
+    tag:'The Wasted Resource',
+    title:"We're burning something valuable as if it's garbage",
+    plain:`Pakistan's four main crops — wheat, rice, sugarcane, and corn — produce roughly 112.1 million tonnes of leftover material every year. Right now, most of this is burned. But these exact same materials have the properties needed to be processed into methanol fuel.\n\nThe moisture levels in Pakistan's rice husk, wheat straw, and sugarcane bagasse all fall within the ideal range for the conversion process. Countries like China and Brazil are already doing this at large scale.`,
+    research:`According to Ali et al. (2023), these four main crops produce almost 112.1 million tons of residue annually. These residues have the potential to produce 3,050 kWh per ton of energy, which can meet 14% of Pakistan's energy demand, equivalent to 9.85 TW. In experiments with Pakistan's major crop residues in a downdraft gasifier, the moisture content of sugar bagasse was 7.9 wt.%, rice husk 9.8 wt.%, wheat straw 8.6 wt.%, and corn cobs 12 wt.% — all within acceptable ranges for gasification.`
+  },
+  step1:{
+    tag:'Step 1 of the Process',
+    title:'Collecting and Preparing the Crop Leftovers',
+    plain:`After the harvest, the stalks, husks, cobs, and bagasse that remain in the field are collected rather than burned. This material is dried to a moisture level of around 10–15% and broken into smaller pieces to make the next steps more efficient.\n\nThis step is logistically the most challenging part of the whole operation, because these materials are spread over large farming areas. Dedicated collection networks and storage facilities would need to be set up across Pakistan's main agricultural regions.`,
+    research:`Moisture content is one of the most critical factors. Biomass can generally be processed in a gasifier with a moisture level below 35%, with the ideal range being 10–15%. When moisture content is too high, it reduces the gasification temperature, impairs performance, makes the reaction incomplete, and reduces both syngas yield and combustible gas concentration (Gao et al., 2023). Smaller biomass particle sizes are associated with an increased surface area per unit mass, resulting in enhanced heat and mass transfer rates, which can improve gasification performance (Anca-Couce et al., 2023).`
+  },
+  step2:{
+    tag:'Step 2 of the Process',
+    title:'Superheating Without Burning — The Gasifier',
+    plain:`In a large sealed steel chamber called a gasifier, the crop material is heated to extreme temperatures — between 700 and 1,000 degrees Celsius — but without enough oxygen to actually catch fire. This partial heating breaks down the complex organic material into a mixture of gases: mostly hydrogen and carbon monoxide.\n\nThink of it like steaming rather than burning. The material changes form entirely — from solid organic matter into reactive gas — without producing an open flame or heavy smoke.`,
+    research:`Gasification is a thermochemical process where solid biomass such as rice husk, wheat straw, or other agricultural residues is converted into synthetic gas (syngas). It uses partial oxidation rather than direct combustion and operates with less oxygen than is needed for total combustion. This controlled environment causes the biomass to break down at high temperatures into a mixture of gases such as hydrogen, carbon monoxide, methane, carbon dioxide, water vapor, and small amounts of heavier hydrocarbons (Loha et al., 2017). The conversion efficiency of gasification ranges between 70% and 90%, depending on the parametric conditions and reactor used (Gao et al., 2023).`
+  },
+  step3:{
+    tag:'Step 3 of the Process',
+    title:'Cleaning the Syngas',
+    plain:`The gas that emerges from the gasifier is called syngas — short for synthesis gas — but it isn't pure yet. It contains small particles of ash, impurities like sulfur and chlorine compounds, and sticky substances called tars that can clog equipment.\n\nThese are removed through a series of filters and chemical cleaning steps. One method uses very cold methanol as a liquid solvent to absorb and remove the impurities. After cleaning, the syngas is also chemically adjusted so it has the right mix of hydrogen and carbon monoxide for the next step.`,
+    research:`Syngas quality varies depending on gasification agent type (air, oxygen, carbon dioxide, steam, or their mixture), operational conditions, and fuel type. For methanol synthesis, the syngas must be cleaned and conditioned to achieve the right H₂/CO ratio via a water-gas shift reaction (Timsina et al., 2022). Particulate matter, sulfur compounds (H₂S, COS), and acids (HCl) must also be removed to avoid adverse effects on the downstream methanol synthesis catalyst. This is commonly achieved using the Rectisol process, which uses cryogenic methanol as a solvent at low temperatures (da Silva et al., 2021).`
+  },
+  step4:{
+    tag:'Step 4 of the Process',
+    title:'Converting Gas Into Liquid Fuel',
+    plain:`The clean syngas is pumped into a pressurised reactor — at roughly 50–100 times normal air pressure — and passed over a special catalyst material made of copper, zinc, and aluminium. Under these conditions, the hydrogen and carbon monoxide gases react and combine into methanol: a clear, colourless liquid fuel.\n\nThis chemistry has been well understood since the 1920s. The process produces about 2.3 tonnes of methanol for every tonne of syngas fed in. The methanol is then separated and purified — ready for use as fuel.`,
+    research:`Methanol synthesis from syngas was first suggested by Paul Sabatier in 1905 and the first industrial scale plant came into operation in 1923 by BASF. The standard operating conditions are pressures in the range of 50–100 atm and temperatures of 220–280°C, using a commercial Cu/ZnO/Al₂O₃ catalyst. A process simulation study by Timsina et al. (2022) using Aspen Plus demonstrated a yield of 2.33 tonnes of methanol per tonne of syngas (CO + H₂) supplied. Considering an operation of 8,600 hours per year, the annual mass production from the simulated plant was 96,492 tonnes of methanol.`
+  },
+  step5:{
+    tag:'Step 5 of the Process',
+    title:'Ready to Power Homes, Cars, and Factories',
+    plain:`The finished methanol is a liquid fuel that can be stored, transported, and used in many of the same ways as petrol or diesel. It can be blended directly into existing vehicle fuels, used in power generators, burned in industrial boilers, or used as a raw material in manufacturing chemicals.\n\nMethanol burns more cleanly than petrol — less soot, less particulate pollution. Pakistan could use domestically produced methanol to reduce fuel imports, power rural communities, and support its industrial sector.`,
+    research:`Methanol can be directly used in internal combustion engines as a high-octane fuel and as an intermediate for the production of several chemicals such as ethylene, dimethyl ether, and propylene. Moreover, methanol is utilized in fuel cells, which are a clean power generation system. Its combustion and thermal efficiency levels are higher than those of liquefied petroleum gas, making it an important feature of the new energy economy (Liu et al., 2020).`
+  },
+  env1:{
+    tag:'Environmental Benefit',
+    title:'Far Less Carbon Released — Actually Net Negative',
+    plain:`When scientists measure the total carbon impact of making methanol from crop waste — including the growing of the crops, the collection, the processing, and the burning of the fuel — the result is actually negative. The system removes more carbon from the atmosphere than it releases.\n\nThis happens because the crops absorbed CO₂ while growing. That carbon is then locked into the methanol product, displacing fossil fuels that would otherwise release ancient buried carbon.`,
+    research:`The total GWP of the BTM process is reported as negative, indicating net GHG mitigation over its life cycle. This outcome is largely due to carbon fixation during biomass growth, where atmospheric CO₂ is absorbed by crops and later partially transferred into methanol, offsetting emissions released during processing. In contrast, the CTM process exhibits a total GWP of 274,428 kg CO₂, as fossil carbon stored in coal is released into the atmosphere (Liu et al., 2020). The CO₂ released in combustion of rice straw is equivalent to that absorbed from the atmosphere during the plant's growth — it is carbon neutral and does not contribute to increasing the greenhouse effect (da Silva et al., 2021).`
+  },
+  env2:{
+    tag:'Environmental Benefit',
+    title:'Dramatically Cleaner Air in Pakistani Cities',
+    plain:`The annual smog that covers Lahore, Faisalabad, and other cities is directly caused by particles released when crop waste is burned in open fields. Gasification eliminates this burning entirely.\n\nStudies show that converting to gasification-based systems reduces harmful particles by 50%, sulfur dioxide by 60%, carbon monoxide by 67%, and nitrogen oxides by 40%, compared to conventional coal-based systems. For Pakistan's most polluted winter months, this would be an immediate improvement.`,
+    research:`Studies comparing gasification-based systems with conventional coal-fired plants have documented substantial reductions, with emissions of CO, SO₂, particulate matter, and NOx reduced by 67%, 60%, 50%, and 40% respectively from an integrated gasification combined cycle plant compared to a conventional pulverized coal plant (Nguyen et al., 2013). Since particulate matter from crop burning is the primary driver of Punjab's winter smog, diverting crop residues to gasification rather than open burning would have a direct and immediate benefit on air quality.`
+  },
+  env3:{
+    tag:'Environmental Benefit',
+    title:'A By-Product That Improves Farm Soil',
+    plain:`When crop material is gasified, some carbon-rich residue remains — a material called biochar. This isn't waste; it's genuinely valuable. When mixed back into agricultural soil, it improves water and nutrient retention and permanently stores carbon in the ground.\n\nFarmers who use biochar can reduce their spending on synthetic fertilizers. The climate benefit of biochar from this process has been found to be even greater than the benefit of the fuel itself.`,
+    research:`When returned to agricultural soils, biochar improves soil carbon content and reduces the need for synthetic fertilizers, providing both environmental and economic value to farmers. Studies have confirmed that the greenhouse gas benefits of biochar from gasification ash are even greater than those associated with co-produced heat (Nguyen et al., 2013). The system benefits significantly from carbon credits related to biochar retained in gasification ash, which contributes to carbon sequestration when returned to soils.`
+  },
+  env4:{
+    tag:'Environmental Benefit',
+    title:'Much Cleaner Than Coal or Fossil Fuels',
+    plain:`Researchers compared this biomass methanol process head-to-head against coal-based methanol production across multiple environmental measures. Biomass wins on almost every count: far less total energy consumed, dramatically lower greenhouse gas emissions, and substantially better climate impact.\n\nEven compared to natural gas — generally the cleanest fossil fuel — biomass gasification wins on climate impact, total renewable energy use, and water pollution.`,
+    research:`Comparative analyses show that under the same production capacity, the LCEC of the BTM process (1,150,620 MJ) is significantly lower than that of the CTM process (1,413,779 MJ). This difference is primarily attributed to the high energy intensity of coal mining and processing, whereas biomass production, collection, and processing are comparatively less energy intensive (Liu et al., 2020). On a per tonne of raw material basis, using gasification instead of direct combustion for straw reduces global warming impacts by 20%, acidification by 34%, eutrophication by 280%, and respiratory inorganics by 52%.`
+  },
+  econ1:{
+    tag:'Economic Case',
+    title:'The Raw Material Is Essentially Free',
+    plain:`Here's an unusual economic situation: the raw material for this fuel — rice straw, wheat husks, sugarcane bagasse — is currently considered a nuisance that farmers pay to get rid of by burning it. For a fuel production business, near-free feedstock is an enormous advantage.\n\nCompare this to a coal or natural gas plant, which must purchase its fuel at global commodity prices. The raw material savings alone make biomass methanol plants viable even if they were slightly less efficient — which they are not.`,
+    research:`Biomass is regarded as very inexpensive and easy to obtain. A demonstration plant built in Hawaii in 1990 by the National Renewable Energy Laboratory (NREL) achieved a methanol production rate of 570 kg methanol per tonne of biomass while simultaneously generating electricity (Liu et al., 2020). Pakistan spends significant foreign exchange importing fossil fuels, making any domestically produced alternative fuel economically attractive from an energy security standpoint.`
+  },
+  econ2:{
+    tag:'Economic Case',
+    title:'Investors Get Their Money Back in About 4 Years',
+    plain:`Economic analyses of waste-to-methanol plants have found very attractive returns. A 29% return on investment with a 4-year payback period is considered excellent for energy infrastructure — comparable to good commercial real estate or better.\n\nFor smaller plants in the 25–500 kilowatt range — district or tehsil level — the breakeven cost of electricity produced is between 7 and 12 US cents per kilowatt-hour. This is competitive with what businesses and households already pay in Pakistan.`,
+    research:`A waste-to-methanol economic assessment found a return on investment (ROI) of about 29%, equivalent to a payback time of about 4 years. The WtM process allows methanol to be produced with about 40% reduction in greenhouse gas emissions compared to methanol from fossil fuels and 30–35% reduction compared to other bio-resources (Iaquaniello et al., 2017). Feasibility studies for SME-scale plants ranging from 25–500 kW suggest breakeven electricity costs of US $0.07–0.12 per kWh, competitive with current electricity prices in Pakistan. The levelized cost of methanol from biomass gasification has been estimated at 642–795 €/tonne.`
+  },
+  econ3:{
+    tag:'Economic Case',
+    title:'Multiple Ways to Earn Money From One Plant',
+    plain:`A biomass gasification plant isn't just a methanol factory. It produces several valuable outputs simultaneously. The methanol itself is the main product. But the process also generates surplus heat and electricity that can be sold to the grid. The biochar residue can be sold to farmers. And because the plant dramatically reduces greenhouse gas emissions, it qualifies for carbon credits.\n\nThis diversified revenue model makes the plants financially resilient — if methanol prices fall, income from electricity or biochar compensates.`,
+    research:`Beyond methanol itself, biomass gasification plants offer additional revenue streams including electricity and heat co-production, sale of biochar produced in gasification ash, and potential earnings from carbon credits given the significant GHG reduction compared to fossil fuels (Nguyen et al., 2013). In a hybrid scheme integrating with an existing methanol plant from natural gas, the cost of production can become profitable even without considering any cap for bio-methanol production (Iaquaniello et al., 2017).`
+  },
+  ch1:{
+    tag:'Challenge',
+    title:'Pakistan Needs a Real Test Plant — None Exists Yet',
+    plain:`Everything described in this research has been proven in other countries. But Pakistan has never built even a small demonstration plant using local crop waste. This means we have no Pakistan-specific real-world data on how the process performs with our exact crops, our climate, our infrastructure.\n\nBuilding even a small pilot plant — perhaps at 25 to 100 kilowatt scale, using rice straw or wheat straw from a local district — would be an essential first step. It would prove the technology works here, train local engineers, and generate the data needed to attract larger investment.`,
+    research:`There is no published pilot project or demonstration plant for biomass-to-methanol production in Pakistan. All evidence in this study is drawn from international literature. A pilot project, even at 25–100 kW scale, using locally sourced rice straw or wheat straw as feedstock would be an invaluable step toward commercialization and would provide the Pakistan-specific data needed to develop accurate economic models.`
+  },
+  ch2:{
+    tag:'Challenge',
+    title:'The Government Must Create Clear Rules and Incentives',
+    plain:`Even the most promising technology won't be built without the right policy environment. Pakistan currently has no specific laws, incentives, tax breaks, or regulations for bio-methanol. There's no rule requiring fuel companies to blend methanol into petrol. There's no feed-in tariff guaranteeing a fair price for biomass-derived electricity. There's no subsidy for farmers who supply crop residues instead of burning them.\n\nWithout these policies, private investors face too much uncertainty.`,
+    research:`The policy framework for biomass-based methanol in Pakistan remains underdeveloped. While the government has set renewable energy targets, there are currently no specific incentives for bio-methanol production, no feed-in tariff for biomass-derived fuels, and no regulatory framework for blending methanol into the existing fuel supply. Pakistan has not fully utilized its potential for producing electricity from biomass resources due to lack of infrastructure, high capital costs, limited technology availability, uncertainty around feedstock availability, and a lack of government support (Ali et al., 2023).`
+  },
+  ch3:{
+    tag:'Challenge',
+    title:'Our Specific Crops Need to Be Tested Scientifically',
+    plain:`Pakistan's rice husk and rice straw are different from European wheat straw or Brazilian sugarcane bagasse in ways that matter to engineers. Pakistani rice husk, for instance, has unusually high levels of silicon and ash — materials that can cause problems in conversion equipment if not managed properly.\n\nNo systematic study has been done comparing how Pakistan's various crop residues perform side by side in the same test conditions. Such a study is essential to designing the right kind of conversion plant for the Pakistani context.`,
+    research:`The effect of feedstock variability on gasifier performance has not been studied systematically for Pakistan's specific crop residues. Tar formation remains a persistent technical challenge in biomass gasification, and the performance of tar removal systems using Pakistan's high-silica, high-alkali crop residues such as rice husk and rice straw has not been evaluated. The high ash content of these residues, particularly the silicon and potassium content, creates risks of slagging and catalyst deactivation in downstream methanol synthesis reactors that have not yet been addressed in a Pakistan-specific study.`
+  },
+  ch4:{
+    tag:'Challenge',
+    title:'Getting the Straw to the Factory Is a Big Job',
+    plain:`Pakistan's crops grow across vast agricultural areas in Punjab and Sindh. Getting hundreds of thousands of tonnes of straw, husks, and bagasse from scattered farms to centralised processing plants requires a well-organised collection and transport network.\n\nThis means trucks, collection points, storage sheds, and contracts with farmers. The cost and energy of this logistics chain must be carefully accounted for in any business plan. Collection and transport costs can be significant at scale.`,
+    research:`There is a near-complete absence of detailed techno-economic models that specifically link Pakistan's crop residue logistics — including regional availability, collection costs, transport distances, and seasonal variability — to the design and economics of methanol plant configurations. Most studies cited are from China, Brazil, Denmark, or Europe, and their economic assumptions regarding labor costs, infrastructure, and feedstock pricing may not reflect Pakistani conditions. The specific energy consumption for grinding using a hammer mill can reach 50–65 kJ/kg for harvested biomass (Anca-Couce et al., 2023).`
+  }
+};
+
+function openDrawer(key){
+  const d=data[key];
+  if(!d) return;
+  drawerContent.innerHTML=`
+    <div class="drawer-tag">${d.tag}</div>
+    <h2 class="drawer-title">${d.title}</h2>
+    <div class="drawer-section-label">Plain Language</div>
+    <p class="drawer-plain">${d.plain.replace(/\n\n/g,'<br><br>')}</p>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-label">From the Research Paper</div>
+    <p class="drawer-research">${d.research}</p>
+  `;
+  drawerOverlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  drawerContent.scrollTop=0;
+  document.getElementById('drawerPanel').scrollTop=0;
+}
+
+function closeDrawer(){
+  drawerOverlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+drawerClose.addEventListener('click',closeDrawer);
+drawerScrim.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+// Bind all clickable elements
+document.querySelectorAll('[data-drawer]').forEach(el=>{
+  el.addEventListener('click',()=>openDrawer(el.dataset.drawer));
+});
+</script>
+</body>
+</html>
